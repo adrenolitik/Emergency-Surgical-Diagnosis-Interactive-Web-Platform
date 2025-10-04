@@ -8,7 +8,7 @@
 ## URLs
 - **Development**: https://3000-ijs85kz6ir26c8i7gbhg4-6532622b.e2b.dev
 - **API Health Check**: https://3000-ijs85kz6ir26c8i7gbhg4-6532622b.e2b.dev/api/conditions
-- **GitHub**: [To be deployed]
+- **GitHub Repository**: https://github.com/adrenolitik/Emergency-Surgical-Diagnosis-Interactive-Web-Platform
 
 ## Medical Conditions Simulated
 
