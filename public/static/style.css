@@ -1,1 +1,289 @@
-h1 { font-family: Arial, Helvetica, sans-serif; }
+/* Medical Simulation Custom Styles */
+
+/* Font imports for better medical UI */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Custom Medical Color Variables */
+:root {
+  --medical-red: #dc2626;
+  --medical-orange: #ea580c;
+  --medical-green: #059669;
+  --medical-blue: #2563eb;
+  --monitor-bg: #1f2937;
+  --alarm-critical: #ef4444;
+  --alarm-warning: #f59e0b;
+  --vital-normal: #10b981;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Medical Monitor Styling */
+.monitor-display {
+  background: linear-gradient(145deg, #1f2937, #111827);
+  border: 2px solid #374151;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Vital Signs Animation */
+@keyframes pulse-heart {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.heart-rate-indicator {
+  animation: pulse-heart 1s infinite ease-in-out;
+}
+
+/* Alert Pulse Animation */
+@keyframes alert-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.critical-alert {
+  animation: alert-pulse 1s infinite;
+}
+
+/* Intervention Button Hover Effects */
+.intervention-btn {
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.intervention-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.intervention-btn:hover::before {
+  left: 100%;
+}
+
+/* Patient Display Animations */
+.patient-info-fade {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Timeline Entry Animation */
+.timeline-entry {
+  animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Medical Equipment Icons */
+.medical-icon {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* Severity Color Coding */
+.severity-high {
+  border-left: 4px solid #dc2626;
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.1), transparent);
+}
+
+.severity-medium {
+  border-left: 4px solid #f59e0b;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.1), transparent);
+}
+
+.severity-low {
+  border-left: 4px solid #059669;
+  background: linear-gradient(90deg, rgba(5, 150, 105, 0.1), transparent);
+}
+
+/* Vitals Display Enhancement */
+.vitals-container {
+  background: radial-gradient(ellipse at center, #1f2937, #111827);
+  border: 1px solid #374151;
+}
+
+.vital-value {
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  text-shadow: 0 0 10px currentColor;
+}
+
+/* Simulation Status Indicators */
+.status-active {
+  background: linear-gradient(45deg, #10b981, #059669);
+  color: white;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+}
+
+.status-paused {
+  background: linear-gradient(45deg, #f59e0b, #d97706);
+  color: white;
+}
+
+.status-completed {
+  background: linear-gradient(45deg, #6b7280, #4b5563);
+  color: white;
+}
+
+/* Medical Chart Grid */
+.medical-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(250px, 1fr) 2fr minmax(250px, 1fr);
+  grid-template-areas: 
+    "conditions simulation monitoring"
+    "conditions simulation timeline";
+}
+
+@media (max-width: 1024px) {
+  .medical-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "conditions"
+      "simulation" 
+      "monitoring"
+      "timeline";
+  }
+}
+
+/* Scroll Bar Styling for Dark Areas */
+.monitor-display::-webkit-scrollbar {
+  width: 6px;
+}
+
+.monitor-display::-webkit-scrollbar-track {
+  background: #374151;
+}
+
+.monitor-display::-webkit-scrollbar-thumb {
+  background: #6b7280;
+  border-radius: 3px;
+}
+
+/* Button Loading State */
+.btn-loading {
+  position: relative;
+  color: transparent;
+}
+
+.btn-loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  color: white;
+}
+
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Medical Condition Cards Enhancement */
+.condition-card {
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.condition-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.condition-card.selected {
+  border-color: #2563eb;
+  background: linear-gradient(145deg, #dbeafe, #bfdbfe);
+}
+
+/* Emergency Alert Styles */
+.emergency-alert {
+  border: 2px solid #dc2626;
+  background: linear-gradient(145deg, #fef2f2, #fee2e2);
+  animation: emergency-pulse 2s infinite;
+}
+
+@keyframes emergency-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+  }
+}
+
+/* Tooltip Enhancement */
+.tooltip {
+  position: relative;
+}
+
+.tooltip::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1f2937;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+}
+
+.tooltip:hover::before {
+  opacity: 1;
+}
+
+/* Responsive Design Enhancements */
+@media (max-width: 640px) {
+  .medical-grid {
+    padding: 1rem;
+    gap: 1rem;
+  }
+  
+  .intervention-btn {
+    padding: 0.75rem;
+    font-size: 0.75rem;
+  }
+  
+  .vital-value {
+    font-size: 1rem;
+  }
+}
